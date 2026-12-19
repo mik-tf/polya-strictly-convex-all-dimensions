@@ -1,0 +1,33 @@
+{
+  "title": "Asymptotic Dirichlet Pólya Inequality for Strictly Convex Domains in All Dimensions via Exterior Scattering and Vaaler Minorants",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/polya-strictly-convex-all-dimensions",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "An unconditional proof of the all-dimension (d >= 2) one-sided two-term Weyl upper bound N_D(Omega, k^2) <= W_d(Omega, k^2) - (1/3) B_d(Omega, k^2) + o(k^{d-1}) and strict asymptotic Dirichlet Pólya inequality N_D(Omega, k^2) < W_d(Omega, k^2) for all sufficiently large k >= K_0(Omega) on every bounded open smooth strictly convex domain Omega in R^d with strictly positive definite second fundamental form, without any periodic-billiard (Ivrii) hypothesis, symmetry, separability, or real-analyticity. The proof combines five links: exact inside-outside spectral duality in all d >= 2 via a monotone delta-shell homotopy and the Birman-Krein invariance principle; a self-contained elementary proof of the global degree-2 Vaaler trigonometric minorant P(x) <= {x} of mean 1/3; known classical two-term exterior scattering-phase asymptotics s_ext^D = W_d + B_d + o(k^{d-1}) across odd and even dimensions (Petkov-Popov, Robert, Christiansen); an elementary Euclidean double-normal characterization proving that the p = 1 and p = 2 periodic sets of the classical scattering map have Liouville measure zero in every d >= 2; and coherent-state trace asymptotics adapted from Gell-Redman and Ingremeau (2019). The theorem is strictly non-effective with an o(k^{d-1}) remainder. A C++17 unit-ball constants-and-sign sanity check over 25 points (d = 2..6, k = 40..640) illustrates the constants and signs, and a standalone zero-Mathlib Lean 4 (v4.36.0) package (PolyaConvexAllDim, 2,110 lines, zero sorry, checked by leanchecker) formally verifies the conditional algebraic assembly of the theorem from its five analytic inputs.",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Pólya's conjecture",
+    "Dirichlet Laplacian",
+    "Weyl asymptotics",
+    "strictly convex domains",
+    "exterior scattering",
+    "spectral shift function",
+    "Vaaler minorant",
+    "Lean 4"
+  ],
+  "language": "eng"
+}

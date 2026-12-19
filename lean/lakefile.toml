@@ -1,0 +1,8 @@
+name = "polya_convex_all_dim"
+version = "1.0.0"
+defaultTargets = ["PolyaConvexAllDim"]
+
+[[lean_lib]]
+name = "PolyaConvexAllDim"
+roots = ["PolyaConvexAllDim"]
+globs = ["PolyaConvexAllDim", "PolyaSTBS.+"]

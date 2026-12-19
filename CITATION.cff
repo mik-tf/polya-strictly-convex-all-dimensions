@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Asymptotic Dirichlet Pólya Inequality for Strictly Convex Domains in All Dimensions via Exterior Scattering and Vaaler Minorants"
+type: article
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: "Independent researcher"
+date-released: "2026-12-19"
+version: "1.0"
+repository-code: "https://github.com/mik-tf/polya-strictly-convex-all-dimensions"
+license: CC-BY-4.0
+keywords:
+  - "Pólya's conjecture"
+  - "Dirichlet Laplacian"
+  - "Weyl asymptotics"
+  - "strictly convex domains"
+  - "exterior scattering"
+  - "spectral shift function"
+  - "Vaaler minorant"
+  - "Lean 4"
