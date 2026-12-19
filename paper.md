@@ -26,7 +26,7 @@ where $W_d$ and $B_d$ are the Weyl volume and boundary terms. Consequently, ther
 
 **Keywords.** Pólya's conjecture; Dirichlet Laplacian; Weyl asymptotics; strictly convex domains; inside-outside duality; spectral shift function; exterior scattering matrix; Vaaler trigonometric minorant; coherent states; Lean 4.
 
-*Version 1.0, 2026-12-19. A DOI will be assigned on archival release. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 1.0.1, 2026-12-19. DOI: [doi:10.5281/zenodo.25422489](https://doi.org/10.5281/zenodo.25422489). This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
@@ -622,7 +622,7 @@ A search of arXiv, OpenAlex, Crossref, Zenodo, GitHub, and Hexagon (hexagonmath.
 
 \begingroup\raggedright
 
-The code and data are archived at https://github.com/mik-tf/polya-strictly-convex-all-dimensions; the archived DOI is added in version 1.0.1.
+The code and data are archived at https://github.com/mik-tf/polya-strictly-convex-all-dimensions (DOI: 10.5281/zenodo.25422489).
 
 The repository contains:
 

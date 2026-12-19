@@ -2,7 +2,9 @@
 
 An unconditional proof of the all-dimension ($d \ge 2$) one-sided two-term Weyl upper bound $N_D(\Omega, k^2) \le W_d(\Omega, k^2) - \frac{1}{3} B_d(\Omega, k^2) + o(k^{d-1})$ and strict asymptotic Dirichlet Pólya inequality $N_D(\Omega, k^2) < W_d(\Omega, k^2)$ ($k \ge K_0(\Omega)$) for every bounded smooth strictly convex domain $\Omega \subset \mathbb{R}^d$ with positive definite second fundamental form, without any periodic-billiard (Ivrii) hypothesis. The proof combines exact inside-outside spectral duality, the degree-2 Vaaler trigonometric minorant, classical two-term exterior scattering-phase asymptotics, an elementary double-normal characterization of $p = 1, 2$ periodic scattering rays, and Gaussian coherent-state trace asymptotics, accompanied by a C++17 unit-ball constants-and-sign check and a standalone zero-Mathlib Lean 4 conditional algebraic assembly.
 
-Version 1.0, 2026-12-19. A DOI will be assigned on archival release.
+Version 1.0.1, 2026-12-19. DOI: [doi:10.5281/zenodo.25422489](https://doi.org/10.5281/zenodo.25422489).
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25422489.svg)](https://doi.org/10.5281/zenodo.25422489)
 
 ## Main Result
 
@@ -43,7 +45,7 @@ lake env leanchecker PolyaConvexAllDim
 
 ## Cite as
 
-M. Perreault, "Asymptotic Dirichlet Pólya Inequality for Strictly Convex Domains in All Dimensions via Exterior Scattering and Vaaler Minorants", Version 1.0, 2026-12-19. https://github.com/mik-tf/polya-strictly-convex-all-dimensions (DOI to be added).
+M. Perreault, "Asymptotic Dirichlet Pólya Inequality for Strictly Convex Domains in All Dimensions via Exterior Scattering and Vaaler Minorants", Version 1.0, 2026-12-19. https://github.com/mik-tf/polya-strictly-convex-all-dimensions (DOI: [10.5281/zenodo.25422489](https://doi.org/10.5281/zenodo.25422489)).
 
 ## License
 
