@@ -2,7 +2,7 @@
 title: "Outside light and strictly convex drums: Pólya's conjecture at high frequencies in all dimensions"
 description: "A plain-language companion introduction to Asymptotic Dirichlet Pólya Inequality for Strictly Convex Domains in All Dimensions via Exterior Scattering and Vaaler Minorants."
 author: "Michaël Perreault"
-date: "2026-12-19"
+date: "2026-12-26"
 format: "article"
 mainfont: "Latin Modern Roman"
 mainfontoptions: "SmallCapsFont=Latin Modern Roman Caps"
@@ -24,7 +24,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Pólya's conjecture; Dirichlet eigenvalues; Weyl law; strictly convex domains; exterior scattering; inside-outside duality; Vaaler minorant; Lean 4.
 
-*Version 1.0.1, 2026-12-19. DOI: [doi:10.5281/zenodo.25422489](https://doi.org/10.5281/zenodo.25422489). This text is licensed under CC BY 4.0.*
+*Version 1.1, 2026-12-26. DOI: [doi:10.5281/zenodo.25422489](https://doi.org/10.5281/zenodo.25422489). This text is licensed under CC BY 4.0.*
 
 # The trapped-ray obstacle {#sec.question}
 
@@ -63,7 +63,7 @@ Because the sawtooth $\{x\}$ has a sharp jump from $1$ down to $0$, summing it d
 \caption{(a) The sawtooth $\{x\}$ (navy) and its smooth two-wave lower bound $P_2(x)$ (crimson), touching at $0, 1/3, 2/3$ with average value $1/3$ and non-negative gap shaded in amber. (b) Unit-ball check across dimensions $d = 2$ to $6$ showing the resulting upper bound $(U_2 - W_d)/B_d$ staying strictly below Pólya's ceiling ($0$) and approaching the guaranteed $-1/3$ deficit (monotonically for $d \ge 3$, with finite-$k$ oscillation in $d = 2$ reaching $-0.355$ at $k = 80$).}
 \end{figure}
 
-The two panels of Figure 2 show both the two-wave floor and its numerical footprint across dimensions $2$ to $6$. Summing $P_2(-\theta_m/(2\pi))$ over all scattering channels needs only the **first two** traces $\mathrm{Tr}(I - S(k))$ and $\mathrm{Tr}(I - S(k)^2)$, corresponding to single-bounce and double-bounce exterior geometry. By Cauchy's surface-area formula (which relates the direction-averaged shadow area of a convex body to its boundary area $|\partial\Omega|$) and the coherent-state trace framework of Gell-Redman and Ingremeau [GRI19] (together with unitarity on a thin glancing rim), both real traces equal $4 B_d(\Omega, k^2) + o(k^{d-1})$ unconditionally in every dimension $d \ge 2$: for $p = 1$, no ray bounces straight forward; for $p = 2$, only head-on double normals bounce straight back, forming a thin $(d-1)$-dimensional set inside $(2d-2)$-dimensional ray space. Subtracting $(a_1 + a_2) \cdot 4 B_d = (4/3) B_d$ from $W_d + B_d$ flips $+1$ to $1 - 4/3 = -1/3$:
+The two panels of Figure 2 show both the two-wave floor and its numerical footprint across dimensions $2$ to $6$. Summing $P_2(-\theta_m/(2\pi))$ over all scattering channels needs only the **first two** traces $\mathrm{Tr}(I - S(k))$ and $\mathrm{Tr}(I - S(k)^2)$, corresponding to single-bounce and double-bounce exterior geometry. By Cauchy's surface-area formula (which relates the direction-averaged shadow area of a convex body to its boundary area $|\partial\Omega|$), time reversal $S(k)^* = J S(k) J$ (which reduces the $p = 2$ trace to a single-bounce comparison without iterating $S(k)$), transverse-ray propagation [GRI19], and energy conservation (unitarity) with dominated convergence over bounded rays plus rapid decay on rays that miss the obstacle, both real traces equal $4 B_d(\Omega, k^2) + o(k^{d-1})$ unconditionally in every dimension $d \ge 2$: for $p = 1$, no ray bounces straight forward; for $p = 2$, only head-on double normals bounce straight back, forming a thin $(d-1)$-dimensional set inside $(2d-2)$-dimensional ray space. Subtracting $(a_1 + a_2) \cdot 4 B_d = (4/3) B_d$ from $W_d + B_d$ flips $+1$ to $1 - 4/3 = -1/3$:
 $$N_D(\Omega, k^2) \le W_d(\Omega, k^2) - \frac{1}{3}\, B_d(\Omega, k^2) + o(k^{d-1}).$$
 Once $k$ is large enough that the $o(k^{d-1})$ error is smaller than $B_d/6$, the strict Dirichlet Pólya inequality $N_D(\Omega, k^2) < W_d(\Omega, k^2)$ follows automatically in every dimension $d \ge 2$.
 
@@ -81,7 +81,7 @@ The full proofs, bibliography, C++17 sanity check, and Lean 4 conditional assemb
 
 # References {#sec.refs .unnumbered}
 
-\setlength{\parskip}{0.30\baselineskip}
+\setlength{\parskip}{0.18\baselineskip}
 
 [Chr98] T. Christiansen, "Spectral asymptotics for compactly supported perturbations of the Laplacian on $\mathbb{R}^n$", Comm. Partial Differential Equations 23 (1998), 933-948. https://doi.org/10.1080/03605309808821373
 
@@ -106,3 +106,11 @@ The full proofs, bibliography, C++17 sanity check, and Lean 4 conditional assemb
 [Vaa85] J. D. Vaaler, "Some extremal functions in Fourier analysis", Bull. Amer. Math. Soc. (N.S.) 12 (1985), 183-216. https://doi.org/10.1090/S0273-0979-1985-15349-2
 
 [Wey11] H. Weyl, "Über die asymptotische Verteilung der Eigenwerte", Nachr. Kgl. Ges. Wiss. Göttingen, Math.-Phys. Kl. (1911), 110-117.
+
+# Version history {#sec.version-history .unnumbered}
+
+**Version 1.1 (26 December 2026).** Updated to align with Version 1.1 of the research paper, which replaces the proofs of inside-outside spectral duality (Theorem 1) and the $p = 1, 2$ coherent-state trace asymptotics (Lemma 3) with self-contained unconditional proofs via a uniform forbidden-arc form comparison, resolvent-power trace smoothness, transverse-ray propagation, and time reversal without altering Theorem A.
+
+**Version 1.0.1 (19 December 2026).** Stamped the Zenodo DOI and bibliographic metadata.
+
+**Version 1.0 (19 December 2026).** Initial release of the companion introduction.
