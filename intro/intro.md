@@ -20,7 +20,7 @@ header_title: "Outside light and strictly convex drums"
 
 Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
-**Abstract.** This companion introduction explains the central idea of *Asymptotic Dirichlet Pólya Inequality for Strictly Convex Domains in All Dimensions via Exterior Scattering and Vaaler Minorants*: why bouncing light rays trapped inside a curved drum have blocked a general high-frequency proof for decades, how stepping outside the drum turns chaotic trapping into a single clean reflection to infinity, how a two-harmonic smooth floor of the sawtooth function flips the exterior boundary sign into a guaranteed negative deficit of $-1/3$ (and a finite, non-effective threshold $K_0(\Omega)$) in every dimension $d \ge 2$, and what is checked in Lean 4 versus proved analytically in the manuscript.
+**Abstract.** This companion introduction explains the independent exterior-scattering and Vaaler-minorant proof in *Asymptotic Dirichlet Pólya Inequality for Strictly Convex Domains in All Dimensions via Exterior Scattering and Vaaler Minorants*: why interior bouncing light rays blocked full two-term equality asymptotics, how stepping outside the drum turns chaotic trapping into a single clean reflection to infinity, how a two-harmonic smooth floor of the sawtooth function flips the exterior boundary sign into a guaranteed negative deficit of $-1/3$ (and a finite, non-effective threshold $K_0(\Omega)$) in every dimension $d \ge 2$ (complementing the stronger interior-method unconditional bounds of $1/2$ in all $d \ge 2$ and $3/5$ in $d = 2$ established by Filonov and Safarov [FS10] and Glutsyuk and Kudryashov [GK12]), and what is checked in Lean 4 versus proved analytically in the manuscript.
 
 **Keywords.** Pólya's conjecture; Dirichlet eigenvalues; Weyl law; strictly convex domains; exterior scattering; inside-outside duality; Vaaler minorant; Lean 4.
 
@@ -34,11 +34,11 @@ where $\omega_d$ is the volume of the unit ball in $\mathbb{R}^d$. In 1954, Pól
 
 For a clamped drum, boundary pinning stiffens the membrane and pushes frequencies upward, which should pull the count $N_D(\Omega, k^2)$ **below** Weyl's volume term by an amount proportional to the boundary area $|\partial\Omega|$:
 $$B_d(\Omega, k^2) = \frac{\omega_{d-1}|\partial\Omega|}{4(2\pi)^{d-1}}\, k^{d-1}.$$
-In fact, Ivrii and Melrose proved [Ivr80, Mel80] that $N_D(\Omega, k^2) = W_d - B_d + o(k^{d-1})$ whenever the set of periodic billiard orbits bouncing inside $\Omega$ has zero measure. Yet proving that a general smooth strictly convex shape in $\mathbb{R}^d$ has no thick family of periodic interior billiard loops (with four or more bounces in higher dimensions, or five or more in the plane) remains an open problem. Without that hypothesis, interior wave methods cannot rule out constructive interference along trapped periodic paths wiping out the $-B_d$ boundary deficit.
+In fact, Ivrii and Melrose proved [Ivr80, Mel80] that the full equality $N_D(\Omega, k^2) = W_d - B_d + o(k^{d-1})$ holds whenever the set of periodic billiard orbits bouncing inside $\Omega$ has zero measure. While proving that zero-measure hypothesis for all periods remains an open problem for general smooth strictly convex shapes in $\mathbb{R}^d$, Filonov and Safarov [FS10] (building on Vorobets [Vor94]) already proved unconditionally via interior wave methods that $|N_b - W_d - s_b B_d| \le \frac{1}{2} B_d + o(k^{d-1})$ ($b \in \{D, N\}$, $s_D = -1$, $s_N = +1$, giving $N_D \le W_d - \frac{1}{2} B_d + o(k^{d-1})$) for all bounded smooth Euclidean domains, and Glutsyuk and Kudryashov [GK12] improved this in the plane to $N_D \le W_2 - \frac{3}{5} B_2 + o(k)$.
 
 # Stepping outside the drum {#sec.outside}
 
-The research paper sidesteps trapped interior orbits by changing vantage point: instead of sending waves inside $\Omega$, it shines waves onto $\Omega$ from **outside**, in the unbounded exterior space $\Omega^c$.
+The research paper gives an independent, self-contained proof for strictly convex domains by changing vantage point: instead of working inside $\Omega$, it shines waves onto $\Omega$ from **outside**, in the unbounded exterior space $\Omega^c$, obtaining $N_D(\Omega, k^2) \le W_d - \frac{1}{3} B_d + o(k^{d-1})$ unconditionally without periodic-billiard assumptions.
 
 \begin{figure}[H]
 \centering
@@ -89,6 +89,10 @@ The full proofs, bibliography, C++17 sanity check, and Lean 4 conditional assemb
 
 [EP95] J. P. Eckmann, C. A. Pillet, "Spectral duality for planar billiards", Comm. Math. Phys. 170 (1995), 283-313. https://doi.org/10.1007/BF02108330
 
+[FS10] N. D. Filonov, Yu. G. Safarov, "Asymptotic estimates of the difference between the Dirichlet and Neumann counting functions", Funct. Anal. Appl. 44 (2010), 286-294. https://doi.org/10.1007/s10688-010-0039-5
+
+[GK12] A. A. Glutsyuk, Yu. G. Kudryashov, "No planar billiard possesses an open set of quadrilateral trajectories", J. Mod. Dyn. 6 (2012), 287-326. https://www.aimsciences.org/article/doi/10.3934/jmd.2012.6.287
+
 [GRI19] J. Gell-Redman, M. Ingremeau, "Equidistribution of phase shifts in obstacle scattering", Comm. Partial Differential Equations 44 (2019), 1-19; arXiv:1704.00966. https://doi.org/10.1080/03605302.2018.1499778
 
 [Ivr80] V. Ya. Ivrii, "Second term of the spectral asymptotic expansion of the Laplace-Beltrami operator on manifolds with boundary", Funct. Anal. Appl. 14 (1980), 98-106. https://doi.org/10.1007/BF01086550
@@ -105,11 +109,13 @@ The full proofs, bibliography, C++17 sanity check, and Lean 4 conditional assemb
 
 [Vaa85] J. D. Vaaler, "Some extremal functions in Fourier analysis", Bull. Amer. Math. Soc. (N.S.) 12 (1985), 183-216. https://doi.org/10.1090/S0273-0979-1985-15349-2
 
+[Vor94] Ya. B. Vorobets, "On the measure of the set of periodic points of a billiard", Math. Notes 55 (1994), 455-460. https://doi.org/10.1007/BF02110371
+
 [Wey11] H. Weyl, "Über die asymptotische Verteilung der Eigenwerte", Nachr. Kgl. Ges. Wiss. Göttingen, Math.-Phys. Kl. (1911), 110-117.
 
 # Version history {#sec.version-history .unnumbered}
 
-**Version 1.1 (26 December 2026).** Updated to align with Version 1.1 of the research paper, which replaces the proofs of inside-outside spectral duality (Theorem 1) and the $p = 1, 2$ coherent-state trace asymptotics (Lemma 3) with self-contained unconditional proofs via a uniform forbidden-arc form comparison, resolvent-power trace smoothness, transverse-ray propagation, and time reversal without altering Theorem A.
+**Version 1.1 (26 December 2026).** Updated to align with Version 1.1 of the research paper, which replaces the proofs of inside-outside spectral duality (Theorem 1) and the $p = 1, 2$ coherent-state trace asymptotics (Lemma 3) with self-contained unconditional proofs via a uniform forbidden-arc form comparison, resolvent-power trace smoothness, transverse-ray propagation, and time reversal without altering Theorem A, and updates the literature framing to credit Filonov and Safarov [FS10] and Glutsyuk and Kudryashov [GK12] while presenting the work as an independent exterior-scattering and Vaaler-minorant proof for strictly convex domains.
 
 **Version 1.0.1 (19 December 2026).** Stamped the Zenodo DOI and bibliographic metadata.
 
